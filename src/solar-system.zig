@@ -200,7 +200,7 @@ pub fn equationOfTime(writer: *Writer, year: Year, interval: u32) !void {
     //     -20     0     20
     // "ddd |  ... | ... |"
     const lineSize = 4 + 1 + 20 + 1 + 20 + 1;
-    var line = [_]u8 { ' ' } ** lineSize;
+    var line: [lineSize]u8 = @splat(' ');
     const delta_days = @min(@max(interval,1),30);   // [1,30]
     var days: u32 = 1;
 
