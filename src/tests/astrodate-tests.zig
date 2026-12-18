@@ -305,3 +305,40 @@ test "TimeZone" {
     try expect(tz.offset == -20); // -5 hours in 15-min units
     try expect(tz.dst == true);
 }
+
+const JDTest = struct {
+    date: AstroDate,
+    jd: f64,
+};
+
+const jdTests = [_]JDTest {
+    // [Meeus, 1998], pag 62
+    .{ .date=.{.year=2000, .month= 1, .day= 1, .hours = 12}, .jd=2_451_545.0 },
+    .{ .date=.{.year=1999, .month= 1, .day= 1, .hours =  0}, .jd=2_451_179.5 },
+    .{ .date=.{.year=1987, .month= 1, .day=27, .hours =  0}, .jd=2_446_822.5 },
+    .{ .date=.{.year=1987, .month= 6, .day=19, .hours = 12}, .jd=2_446_966.0 },
+    .{ .date=.{.year=1988, .month= 1, .day=27, .hours =  0}, .jd=2_447_187.5 },
+    .{ .date=.{.year=1988, .month= 6, .day=19, .hours = 12}, .jd=2_447_332.0 },
+    .{ .date=.{.year=1900, .month= 1, .day= 1, .hours =  0}, .jd=2_415_020.5 },
+    .{ .date=.{.year=1600, .month= 1, .day= 1, .hours =  0}, .jd=2_305_447.5 },
+
+    .{ .date=.{.year= 1600, .month=12, .day=31, .hours = 0},     .jd=2_305_812.5 },
+    .{ .date=.{.year=  837, .month= 4, .day=10, .hours =0.3*24}, .jd=2_026_871.8 },
+    .{ .date=.{.year= -123, .month=12, .day=31, .hours = 0},     .jd=1_676_496.5 },
+    .{ .date=.{.year= -122, .month= 1, .day= 1, .hours = 0},     .jd=1_676_497.5 },
+    .{ .date=.{.year=-1000, .month= 7, .day=12, .hours =12},     .jd=1_356_001.0 },
+    .{ .date=.{.year=-1000, .month= 2, .day=29, .hours = 0},     .jd=1_355_866.5 },
+    .{ .date=.{.year=-1001, .month= 8, .day=17, .hours =0.9*24}, .jd=1_355_671.4 },
+    .{ .date=.{.year=-4712, .month= 1, .day= 1, .hours =12},     .jd=0.0 },
+};
+
+test "toJD" {
+    for (jdTests) |tst| {
+        try expect(tst.date.toJD() == tst.jd);
+    }
+}
+
+test "toMJD" {
+    const date = AstroDate{.year=1858, .month=11, .day=17 };
+    try expect(date.toMJD() == 0.0);
+}
