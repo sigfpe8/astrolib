@@ -208,6 +208,14 @@ pub const AstroDate = struct {
             - 1524.5;
     }
 
+
+    // Return the Modified Julian Day (MJD) of the given date
+    // MJD 0.0 = 1858 November 17 at 00:00:00 (midnight) UT
+    // [1] p 63
+    pub fn toMJD(self: Self) f64 {
+        return self.toJD() - 2_400_000.5;
+    }
+
     // 0 = Sunday, 1 = Monday, 2 = Tuesday, 3 = Wednesday, 4 = Thursday, 5 = Friday, 6 = Saturday
     pub fn dayOfWeek(self: Self) u32 {
         const jd: u32 = @intFromFloat(self.toJD() + 1.5);
